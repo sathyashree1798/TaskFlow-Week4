@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>TaskFlow</h1>
+        <p>My Kanban Task Management Project</p>
+    </header>
+
+    <main class="container">
+
+        <section class="add-task">
+            <h2>Add New Task</h2>
+
+            <form id="taskForm">
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter task name"
+                >
+
+                <select id="priorityInput">
+                    <option value="low">Low Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
+
+        <section class="board" id="board">
+
+            <div class="column" data-status="todo">
+                <h2>To Do <span id="todoCount">(0)</span></h2>
+                <div class="task-list"></div>
+            </div>
+
+            <div class="column" data-status="doing">
+                <h2>In Progress <span id="doingCount">(0)</span></h2>
+                <div class="task-list"></div>
+            </div>
+
+            <div class="column" data-status="done">
+                <h2>Done <span id="doneCount">(0)</span></h2>
+                <div class="task-list"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

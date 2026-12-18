@@ -1,0 +1,183 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Header */
+.header {
+    background-color: white;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 2px solid #ddd;
+}
+
+.header h1 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Add Task Form */
+.add-task {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+}
+
+.add-task h2 {
+    margin-bottom: 15px;
+}
+
+.add-task form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input,
+select,
+button {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input {
+    flex: 1;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Kanban Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.column {
+    background-color: #e9edf5;
+    padding: 20px;
+    border-radius: 10px;
+    min-height: 300px;
+}
+
+.column h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+/* Task Cards */
+.task-card {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.task-card h3 {
+    margin-bottom: 10px;
+}
+
+/* Priority Labels */
+.priority {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.priority-high {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.priority-medium {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.priority-low {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.task-card p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Mobile Layout */
+@media (max-width: 700px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
+}
+.column.drag-over {
+    background-color: #bfdbfe !important;
+    border: 3px dashed #2563eb !important;
+    outline: 3px solid #60a5fa;
+    transition: 0.2s ease;
+}
+
+.task-card {
+    cursor: grab;
+}
+
+.task-card:active {
+    cursor: grabbing;
+}
+
+@media (max-width: 768px) {
+    #board {
+        flex-direction: column;
+    }
+
+    .column {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .add-task {
+        width: 100%;
+    }
+
+    .task-card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 24px;
+    }
+
+    button {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    input, select {
+        width: 100%;
+    }
+}
